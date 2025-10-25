@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - VemgalMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --amazon-orange: #ff9900;
+            --amazon-dark-orange: #e47911;
+            --amazon-blue: #232f3e;
+            --amazon-light-gray: #f3f3f3;
+            --amazon-gray: #eaeded;
+            --amazon-dark-gray: #131921;
+            --amazon-white: #ffffff;
+            --amazon-black: #0f1111;
+            --amazon-border: #ddd;
+            --amazon-green: #007600;
+            --amazon-red: #b12704;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: var(--amazon-light-gray);
+        }
+
+        .navbar {
+            background: var(--amazon-dark-gray) !important;
+        }
+
+        .navbar-brand {
+            color: var(--amazon-orange) !important;
+            font-weight: bold;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--amazon-orange), var(--amazon-dark-orange));
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--amazon-orange), var(--amazon-dark-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .stats-section {
+            background: var(--amazon-dark-gray);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--amazon-orange);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-cart me-2"></i>VemgalMart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="cart.html" class="btn btn-outline-light me-2">
+                        <i class="fas fa-shopping-cart me-1"></i>Cart
+                    </a>
+                    <a href="login.html" class="btn btn-warning">
+                        <i class="fas fa-user me-1"></i>Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 mb-4">About VemgalMart</h1>
+                    <p class="lead">Your trusted local shopping destination, serving the community with quality products and exceptional service since 2020.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="bg-white p-5 rounded shadow">
+                        <h2 class="mb-4">Our Story</h2>
+                        <p class="lead">VemgalMart was founded with a simple mission: to provide the residents of Vemgal with easy access to quality products at affordable prices.</p>
+                        
+                        <p>What started as a small local store has grown into a comprehensive online marketplace, offering everything from fresh groceries to electronics, stationery, and more. We believe in supporting our local community while bringing the convenience of modern e-commerce to your doorstep.</p>
+                        
+                        <p>Our commitment to quality, customer service, and community support has made us the preferred shopping destination for thousands of satisfied customers in Vemgal and surrounding areas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2>Why Choose VemgalMart?</h2>
+                    <p class="lead">We're committed to providing the best shopping experience</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h5>Fast Delivery</h5>
+                        <p>Quick and reliable delivery to your doorstep within 24 hours</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>Secure Payment</h5>
+                        <p>Safe and secure payment options with multiple methods available</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h5>Quality Products</h5>
+                        <p>Carefully curated products from trusted brands and suppliers</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5>24/7 Support</h5>
+                        <p>Round-the-clock customer support to help with your needs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Categories</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="bg-white p-4 rounded shadow h-100">
+                        <h3 class="mb-3"><i class="fas fa-bullseye text-primary me-2"></i>Our Mission</h3>
+                        <p>To provide convenient, affordable, and quality shopping solutions to the residents of Vemgal, making their daily lives easier while supporting local businesses and the community.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="bg-white p-4 rounded shadow h-100">
+                        <h3 class="mb-3"><i class="fas fa-eye text-primary me-2"></i>Our Vision</h3>
+                        <p>To become the leading e-commerce platform in Vemgal, known for exceptional customer service, quality products, and community support, while expanding our reach to serve more customers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>VemgalMart</h5>
+                    <p>Your trusted local store for all your daily needs.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>&copy; 2024 VemgalMart. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

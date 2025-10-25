@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - VemgalMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --amazon-orange: #ff9900;
+            --amazon-dark-orange: #e47911;
+            --amazon-blue: #232f3e;
+            --amazon-light-gray: #f3f3f3;
+            --amazon-gray: #eaeded;
+            --amazon-dark-gray: #131921;
+            --amazon-white: #ffffff;
+            --amazon-black: #0f1111;
+            --amazon-border: #ddd;
+            --amazon-green: #007600;
+            --amazon-red: #b12704;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: var(--amazon-light-gray);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--amazon-orange), var(--amazon-dark-orange));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .login-form {
+            padding: 2rem;
+        }
+
+        .form-control {
+            border: 1px solid var(--amazon-border);
+            border-radius: 4px;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--amazon-orange);
+            box-shadow: 0 0 0 0.2rem rgba(255, 153, 0, 0.25);
+        }
+
+        .btn-primary {
+            background: var(--amazon-orange);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--amazon-dark-orange);
+        }
+
+        .btn-outline-primary {
+            border-color: var(--amazon-orange);
+            color: var(--amazon-orange);
+            width: 100%;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--amazon-orange);
+            border-color: var(--amazon-orange);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--amazon-border);
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 1rem;
+            color: var(--amazon-dark-gray);
+        }
+
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--amazon-border);
+            border-radius: 4px;
+            background: white;
+            text-decoration: none;
+            color: var(--amazon-black);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--amazon-light-gray);
+            color: var(--amazon-black);
+        }
+
+        .features {
+            background: var(--amazon-gray);
+            padding: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--amazon-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="login-container">
+                    <div class="row">
+                        <!-- Login Form -->
+                        <div class="col-lg-6">
+                            <div class="login-header">
+                                <h2><i class="fas fa-shopping-cart me-2"></i>VemgalMart</h2>
+                                <p class="mb-0">Welcome back! Sign in to your account</p>
+                            </div>
+                            <div class="login-form">
+                                <form id="loginForm">
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="password" required>
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                                        <label class="form-check-label" for="rememberMe">
+                                            Remember me
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary mb-3">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                    </button>
+                                </form>
+
+                                <div class="divider">
+                                    <span>or</span>
+                                </div>
+
+                                <div class="social-login">
+                                    <a href="#" class="social-btn">
+                                        <i class="fab fa-google me-2"></i>Google
+                                    </a>
+                                    <a href="#" class="social-btn">
+                                        <i class="fab fa-facebook me-2"></i>Facebook
+                                    </a>
+                                </div>
+
+                                <div class="text-center">
+                                    <a href="#" class="btn btn-outline-primary">
+                                        <i class="fas fa-user-plus me-2"></i>Create New Account
+                                    </a>
+                                </div>
+
+                                <div class="text-center mt-3">
+                                    <a href="#" class="text-muted">Forgot your password?</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="col-lg-6">
+                            <div class="features">
+                                <h4 class="mb-4">Why Sign In?</h4>
+                                
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Track Your Orders</h6>
+                                        <p class="text-muted mb-0">Monitor your order status and delivery updates</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Wishlist & Favorites</h6>
+                                        <p class="text-muted mb-0">Save your favorite products for later</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-history"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Order History</h6>
+                                        <p class="text-muted mb-0">View and reorder from your purchase history</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-percent"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Exclusive Offers</h6>
+                                        <p class="text-muted mb-0">Get access to member-only deals and discounts</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shipping-fast"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Faster Checkout</h6>
+                                        <p class="text-muted mb-0">Save your details for quick and easy checkout</p>
+                                    </div>
+                                </div>
+
+                                <div class="text-center mt-4">
+                                    <a href="index.html" class="btn btn-outline-primary">
+                                        <i class="fas fa-arrow-left me-2"></i>Back to Home
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Login form handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (email && password) {
+                // Simulate login process
+                alert('Login successful! Redirecting to dashboard...');
+                // In a real application, this would redirect to dashboard or home page
+                window.location.href = 'index.html';
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+
+        // Demo credentials
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pre-fill demo credentials
+            document.getElementById('email').value = 'demo@vemgalmart.com';
+            document.getElementById('password').value = 'demo123';
+        });
+    </script>
+</body>
+</html>

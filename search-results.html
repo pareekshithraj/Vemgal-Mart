@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - VemgalMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --amazon-orange: #ff9900;
+            --amazon-dark-orange: #e47911;
+            --amazon-blue: #232f3e;
+            --amazon-light-gray: #f3f3f3;
+            --amazon-gray: #eaeded;
+            --amazon-dark-gray: #131921;
+            --amazon-white: #ffffff;
+            --amazon-black: #0f1111;
+            --amazon-border: #ddd;
+            --amazon-green: #007600;
+            --amazon-red: #b12704;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: var(--amazon-light-gray);
+        }
+
+        .navbar {
+            background: var(--amazon-dark-gray) !important;
+        }
+
+        .navbar-brand {
+            color: var(--amazon-orange) !important;
+            font-weight: bold;
+        }
+
+        .search-header {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .search-filters {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .filter-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--amazon-black);
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-option input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        .filter-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--amazon-border);
+            border-radius: 8px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--amazon-black);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+            height: 2.6rem;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            color: #ffa500;
+            margin-right: 0.5rem;
+        }
+
+        .rating-text {
+            font-size: 0.8rem;
+            color: var(--amazon-dark-gray);
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--amazon-black);
+            margin-bottom: 0.5rem;
+        }
+
+        .original-price {
+            font-size: 0.8rem;
+            color: var(--amazon-dark-gray);
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+
+        .discount {
+            background: var(--amazon-red);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+
+        .prime-badge {
+            margin-bottom: 0.5rem;
+        }
+
+        .prime-badge span {
+            background: var(--amazon-orange);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .stock-status {
+            margin-bottom: 1rem;
+        }
+
+        .stock-status span {
+            color: var(--amazon-green);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .btn-add-cart {
+            background: var(--amazon-orange);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--amazon-dark-orange);
+        }
+
+        .sort-dropdown {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .results-info {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .pagination {
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .page-link {
+            color: var(--amazon-orange);
+            border-color: var(--amazon-border);
+        }
+
+        .page-link:hover {
+            color: var(--amazon-dark-orange);
+            background-color: var(--amazon-light-gray);
+            border-color: var(--amazon-border);
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--amazon-orange);
+            border-color: var(--amazon-orange);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--amazon-gray);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-cart me-2"></i>VemgalMart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="cart.html" class="btn btn-outline-light me-2">
+                        <i class="fas fa-shopping-cart me-1"></i>Cart
+                    </a>
+                    <a href="login.html" class="btn btn-warning">
+                        <i class="fas fa-user me-1"></i>Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Header -->
+    <div class="container mt-4">
+        <div class="search-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4>Search Results for "<span id="searchQuery">smartphone</span>"</h4>
+                    <p class="text-muted mb-0">Showing <span id="resultCount">12</span> results</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search products..." id="searchInput">
+                        <button class="btn btn-outline-secondary" type="button" onclick="performSearch()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sort and Results Info -->
+    <div class="container">
+        <div class="sort-dropdown">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="results-info">
+                        <span>Sort by:</span>
+                        <select class="form-select d-inline-block w-auto ms-2" id="sortSelect" onchange="sortResults()">
+                            <option value="relevance">Relevance</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Customer Rating</option>
+                            <option value="newest">Newest Arrivals</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="results-info">
+                        <span>View:</span>
+                        <button class="btn btn-outline-secondary btn-sm ms-2" onclick="setView('grid')">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="setView('list')">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-lg-3">
+                <div class="search-filters">
+                    <h5 class="mb-3">Filters</h5>
+                    
+                    <!-- Price Range -->
+                    <div class="filter-section">
+                        <div class="filter-title">Price Range</div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price1" value="0-1000">
+                            <label for="price1">Under ₹1,000</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price2" value="1000-5000">
+                            <label for="price2">₹1,000 - ₹5,000</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price3" value="5000-10000">
+                            <label for="price3">₹5,000 - ₹10,000</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price4" value="10000+">
+                            <label for="price4">Above ₹10,000</label>
+                        </div>
+                    </div>
+
+                    <!-- Brand -->
+                    <div class="filter-section">
+                        <div class="filter-title">Brand</div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand1" value="samsung">
+                            <label for="brand1">Samsung</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand2" value="apple">
+                            <label for="brand2">Apple</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand3" value="xiaomi">
+                            <label for="brand3">Xiaomi</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand4" value="oneplus">
+                            <label for="brand4">OnePlus</label>
+                        </div>
+                    </div>
+
+                    <!-- Rating -->
+                    <div class="filter-section">
+                        <div class="filter-title">Customer Rating</div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="rating1" value="4+">
+                            <label for="rating1">4 Stars & Up</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="rating2" value="3+">
+                            <label for="rating2">3 Stars & Up</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="rating3" value="2+">
+                            <label for="rating3">2 Stars & Up</label>
+                        </div>
+                    </div>
+
+                    <!-- Availability -->
+                    <div class="filter-section">
+                        <div class="filter-title">Availability</div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="stock" value="in-stock">
+                            <label for="stock">In Stock</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="prime" value="prime">
+                            <label for="prime">Prime Eligible</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-100 mt-3" onclick="applyFilters()">
+                        Apply Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Results -->
+            <div class="col-lg-9">
+                <div id="searchResults">
+                    <!-- Search results will be loaded here -->
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Search results pagination">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active">
+                            <a class="page-link" href="#">1</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">2</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">3</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>VemgalMart</h5>
+                    <p>Your trusted local store for all your daily needs.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>&copy; 2024 VemgalMart. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample search results data
+        let searchResults = [
+            { id: 1, name: 'Premium Smartphone', price: 15000, originalPrice: 18000, rating: 4.5, reviewCount: 1234, image: 'fas fa-mobile-alt', inStock: true, prime: true },
+            { id: 2, name: 'Budget Smartphone', price: 8000, originalPrice: 10000, rating: 4.2, reviewCount: 567, image: 'fas fa-mobile-alt', inStock: true, prime: false },
+            { id: 3, name: 'Smartphone Case', price: 500, originalPrice: 800, rating: 4.0, reviewCount: 234, image: 'fas fa-mobile-alt', inStock: true, prime: true },
+            { id: 4, name: 'Wireless Charger', price: 1200, originalPrice: 1500, rating: 4.3, reviewCount: 345, image: 'fas fa-bolt', inStock: true, prime: true },
+            { id: 5, name: 'Phone Stand', price: 300, originalPrice: 400, rating: 3.8, reviewCount: 123, image: 'fas fa-mobile-alt', inStock: false, prime: false },
+            { id: 6, name: 'Screen Protector', price: 200, originalPrice: 300, rating: 4.1, reviewCount: 456, image: 'fas fa-shield-alt', inStock: true, prime: true },
+            { id: 7, name: 'Bluetooth Earbuds', price: 2500, originalPrice: 3000, rating: 4.4, reviewCount: 678, image: 'fas fa-headphones', inStock: true, prime: true },
+            { id: 8, name: 'Power Bank', price: 1500, originalPrice: 2000, rating: 4.2, reviewCount: 789, image: 'fas fa-battery-full', inStock: true, prime: false },
+            { id: 9, name: 'Phone Mount', price: 400, originalPrice: 600, rating: 3.9, reviewCount: 234, image: 'fas fa-mobile-alt', inStock: true, prime: true },
+            { id: 10, name: 'USB Cable', price: 150, originalPrice: 250, rating: 4.0, reviewCount: 345, image: 'fas fa-plug', inStock: true, prime: false },
+            { id: 11, name: 'Phone Grip', price: 100, originalPrice: 150, rating: 3.7, reviewCount: 123, image: 'fas fa-hand-paper', inStock: true, prime: true },
+            { id: 12, name: 'Car Mount', price: 800, originalPrice: 1200, rating: 4.3, reviewCount: 456, image: 'fas fa-car', inStock: true, prime: true }
+        ];
+
+        let currentView = 'grid';
+        let filteredResults = [...searchResults];
+
+        // Load search results on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            displaySearchResults();
+        });
+
+        // Display search results
+        function displaySearchResults() {
+            const container = document.getElementById('searchResults');
+            
+            if (filteredResults.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h4>No results found</h4>
+                        <p class="text-muted">Try adjusting your search or filter criteria.</p>
+                        <a href="products.html" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag me-2"></i>Browse All Products
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            const viewClass = currentView === 'grid' ? 'col-lg-4 col-md-6 mb-4' : 'col-12 mb-4';
+            
+            container.innerHTML = filteredResults.map(product => `
+                <div class="${viewClass}">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="${product.image}" style="font-size: 3rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                        <h6 class="product-title">${product.name}</h6>
+                        <div class="product-rating">
+                            <div class="stars">
+                                ${generateStars(product.rating)}
+                            </div>
+                            <span class="rating-text">(${product.reviewCount})</span>
+                        </div>
+                        <div class="product-price">
+                            ₹${product.price}
+                            ${product.originalPrice > product.price ? `
+                                <span class="original-price">₹${product.originalPrice}</span>
+                                <span class="discount">${Math.round((1 - product.price/product.originalPrice) * 100)}% OFF</span>
+                            ` : ''}
+                        </div>
+                        ${product.prime ? `
+                            <div class="prime-badge">
+                                <span>PRIME</span>
+                            </div>
+                        ` : ''}
+                        <div class="stock-status">
+                            <span>
+                                <i class="fas fa-check-circle me-1"></i>
+                                ${product.inStock ? 'In Stock' : 'Out of Stock'}
+                            </span>
+                        </div>
+                        <button class="btn btn-add-cart" onclick="addToCart(${product.id})" ${!product.inStock ? 'disabled' : ''}>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Generate star rating
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+
+        // Sort results
+        function sortResults() {
+            const sortBy = document.getElementById('sortSelect').value;
+            
+            switch(sortBy) {
+                case 'price-low':
+                    filteredResults.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredResults.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filteredResults.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                    filteredResults.sort((a, b) => b.id - a.id);
+                    break;
+                default:
+                    // Keep original order for relevance
+                    break;
+            }
+            
+            displaySearchResults();
+        }
+
+        // Set view mode
+        function setView(view) {
+            currentView = view;
+            displaySearchResults();
+        }
+
+        // Apply filters
+        function applyFilters() {
+            filteredResults = [...searchResults];
+            
+            // Apply price filters
+            const priceFilters = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+                .filter(cb => cb.id.startsWith('price'))
+                .map(cb => cb.value);
+            
+            if (priceFilters.length > 0) {
+                filteredResults = filteredResults.filter(product => {
+                    return priceFilters.some(filter => {
+                        switch(filter) {
+                            case '0-1000': return product.price < 1000;
+                            case '1000-5000': return product.price >= 1000 && product.price <= 5000;
+                            case '5000-10000': return product.price >= 5000 && product.price <= 10000;
+                            case '10000+': return product.price > 10000;
+                            default: return true;
+                        }
+                    });
+                });
+            }
+            
+            // Apply stock filter
+            const stockFilter = document.getElementById('stock').checked;
+            if (stockFilter) {
+                filteredResults = filteredResults.filter(product => product.inStock);
+            }
+            
+            // Apply prime filter
+            const primeFilter = document.getElementById('prime').checked;
+            if (primeFilter) {
+                filteredResults = filteredResults.filter(product => product.prime);
+            }
+            
+            document.getElementById('resultCount').textContent = filteredResults.length;
+            displaySearchResults();
+        }
+
+        // Perform search
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                document.getElementById('searchQuery').textContent = query;
+                // In a real application, this would perform an actual search
+                alert(`Searching for: ${query}`);
+            }
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = filteredResults.find(p => p.id === productId);
+            if (product) {
+                alert(`${product.name} added to cart!`);
+            }
+        }
+    </script>
+</body>
+</html>

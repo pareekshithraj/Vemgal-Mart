@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - VemgalMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --amazon-orange: #ff9900;
+            --amazon-dark-orange: #e47911;
+            --amazon-blue: #232f3e;
+            --amazon-light-gray: #f3f3f3;
+            --amazon-gray: #eaeded;
+            --amazon-dark-gray: #131921;
+            --amazon-white: #ffffff;
+            --amazon-black: #0f1111;
+            --amazon-border: #ddd;
+            --amazon-green: #007600;
+            --amazon-red: #b12704;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: var(--amazon-light-gray);
+        }
+
+        .navbar {
+            background: var(--amazon-dark-gray) !important;
+        }
+
+        .navbar-brand {
+            color: var(--amazon-orange) !important;
+            font-weight: bold;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--amazon-border);
+        }
+
+        .order-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-delivered {
+            background: var(--amazon-green);
+            color: white;
+        }
+
+        .status-shipped {
+            background: var(--amazon-orange);
+            color: white;
+        }
+
+        .status-processing {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .status-cancelled {
+            background: var(--amazon-red);
+            color: white;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--amazon-orange);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background: var(--amazon-dark-orange);
+        }
+
+        .btn-outline-primary {
+            border-color: var(--amazon-orange);
+            color: var(--amazon-orange);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--amazon-orange);
+            border-color: var(--amazon-orange);
+        }
+
+        .filter-tabs {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            margin-right: 0.5rem;
+            border: 1px solid var(--amazon-border);
+            background: white;
+            color: var(--amazon-black);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--amazon-orange);
+            color: white;
+            border-color: var(--amazon-orange);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-cart me-2"></i>VemgalMart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="cart.html" class="btn btn-outline-light me-2">
+                        <i class="fas fa-shopping-cart me-1"></i>Cart
+                    </a>
+                    <a href="login.html" class="btn btn-warning">
+                        <i class="fas fa-user me-1"></i>Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">My Orders</h1>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="container">
+        <div class="filter-tabs">
+            <div class="d-flex flex-wrap">
+                <div class="filter-tab active" onclick="filterOrders('all')">All Orders</div>
+                <div class="filter-tab" onclick="filterOrders('delivered')">Delivered</div>
+                <div class="filter-tab" onclick="filterOrders('shipped')">Shipped</div>
+                <div class="filter-tab" onclick="filterOrders('processing')">Processing</div>
+                <div class="filter-tab" onclick="filterOrders('cancelled')">Cancelled</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders List -->
+    <div class="container mb-5">
+        <div id="ordersContainer">
+            <!-- Orders will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>VemgalMart</h5>
+                    <p>Your trusted local store for all your daily needs.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>&copy; 2024 VemgalMart. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample orders data
+        let orders = [
+            {
+                id: 'VM-2024-001',
+                date: '2024-01-15',
+                status: 'delivered',
+                total: 1250,
+                items: [
+                    { name: 'Fresh Apples', price: 120, quantity: 2, image: 'fas fa-apple-alt' },
+                    { name: 'Notebook Set', price: 250, quantity: 1, image: 'fas fa-book' }
+                ]
+            },
+            {
+                id: 'VM-2024-002',
+                date: '2024-01-20',
+                status: 'shipped',
+                total: 800,
+                items: [
+                    { name: 'Cotton T-Shirt', price: 500, quantity: 1, image: 'fas fa-tshirt' },
+                    { name: 'Garden Tools', price: 300, quantity: 1, image: 'fas fa-tools' }
+                ]
+            },
+            {
+                id: 'VM-2024-003',
+                date: '2024-01-22',
+                status: 'processing',
+                total: 15000,
+                items: [
+                    { name: 'Smartphone', price: 15000, quantity: 1, image: 'fas fa-mobile-alt' }
+                ]
+            },
+            {
+                id: 'VM-2024-004',
+                date: '2024-01-10',
+                status: 'cancelled',
+                total: 600,
+                items: [
+                    { name: 'Programming Book', price: 600, quantity: 1, image: 'fas fa-book' }
+                ]
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Load orders on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            displayOrders(orders);
+        });
+
+        // Display orders
+        function displayOrders(ordersToShow) {
+            const container = document.getElementById('ordersContainer');
+            
+            if (ordersToShow.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-shopping-bag" style="font-size: 4rem; color: var(--amazon-gray); margin-bottom: 1rem;"></i>
+                        <h4>No orders found</h4>
+                        <p class="text-muted">You haven't placed any orders yet.</p>
+                        <a href="products.html" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag me-2"></i>Start Shopping
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = ordersToShow.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <h6 class="mb-1">Order #${order.id}</h6>
+                            <small class="text-muted">Placed on ${new Date(order.date).toLocaleDateString()}</small>
+                        </div>
+                        <div class="text-end">
+                            <div class="order-status status-${order.status}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</div>
+                            <div class="mt-1"><strong>₹${order.total}</strong></div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="product-item">
+                                <div class="product-image">
+                                    <i class="${item.image}" style="font-size: 1.5rem; color: var(--amazon-dark-gray);"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">${item.name}</h6>
+                                    <small class="text-muted">Quantity: ${item.quantity}</small>
+                                </div>
+                                <div class="text-end">
+                                    <div>₹${item.price * item.quantity}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="order-actions mt-3">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-outline-primary btn-sm" onclick="viewOrderDetails('${order.id}')">
+                                <i class="fas fa-eye me-1"></i>View Details
+                            </button>
+                            ${order.status === 'delivered' ? `
+                                <button class="btn btn-outline-primary btn-sm" onclick="reorder('${order.id}')">
+                                    <i class="fas fa-redo me-1"></i>Reorder
+                                </button>
+                            ` : ''}
+                            ${order.status === 'delivered' ? `
+                                <button class="btn btn-outline-primary btn-sm" onclick="returnOrder('${order.id}')">
+                                    <i class="fas fa-undo me-1"></i>Return
+                                </button>
+                            ` : ''}
+                            ${order.status === 'processing' ? `
+                                <button class="btn btn-outline-danger btn-sm" onclick="cancelOrder('${order.id}')">
+                                    <i class="fas fa-times me-1"></i>Cancel
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter orders
+        function filterOrders(status) {
+            currentFilter = status;
+            
+            // Update active tab
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter orders
+            let filteredOrders = orders;
+            if (status !== 'all') {
+                filteredOrders = orders.filter(order => order.status === status);
+            }
+            
+            displayOrders(filteredOrders);
+        }
+
+        // View order details
+        function viewOrderDetails(orderId) {
+            alert(`Viewing details for order ${orderId}`);
+        }
+
+        // Reorder
+        function reorder(orderId) {
+            alert(`Adding items from order ${orderId} to cart`);
+        }
+
+        // Return order
+        function returnOrder(orderId) {
+            alert(`Initiating return for order ${orderId}`);
+        }
+
+        // Cancel order
+        function cancelOrder(orderId) {
+            if (confirm('Are you sure you want to cancel this order?')) {
+                alert(`Order ${orderId} has been cancelled`);
+                // Update order status
+                const order = orders.find(o => o.id === orderId);
+                if (order) {
+                    order.status = 'cancelled';
+                    displayOrders(orders);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

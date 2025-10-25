@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - VemgalMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --amazon-orange: #ff9900;
+            --amazon-dark-orange: #e47911;
+            --amazon-blue: #232f3e;
+            --amazon-light-gray: #f3f3f3;
+            --amazon-gray: #eaeded;
+            --amazon-dark-gray: #131921;
+            --amazon-white: #ffffff;
+            --amazon-black: #0f1111;
+            --amazon-border: #ddd;
+            --amazon-green: #007600;
+            --amazon-red: #b12704;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: var(--amazon-light-gray);
+        }
+
+        .navbar {
+            background: var(--amazon-dark-gray) !important;
+        }
+
+        .navbar-brand {
+            color: var(--amazon-orange) !important;
+            font-weight: bold;
+        }
+
+        .category-card {
+            background: white;
+            border: 1px solid var(--amazon-border);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            height: 100%;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .category-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--amazon-orange), var(--amazon-dark-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--amazon-black);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-description {
+            color: var(--amazon-dark-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-browse {
+            background: var(--amazon-orange);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-browse:hover {
+            background: var(--amazon-dark-orange);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-cart me-2"></i>VemgalMart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="cart.html" class="btn btn-outline-light me-2">
+                        <i class="fas fa-shopping-cart me-1"></i>Cart
+                    </a>
+                    <a href="login.html" class="btn btn-warning">
+                        <i class="fas fa-user me-1"></i>Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Shop by Category</h1>
+                <p class="lead">Browse our wide range of product categories</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Grid -->
+    <div class="container mb-5">
+        <div class="row" id="categoriesContainer">
+            <!-- Categories will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>VemgalMart</h5>
+                    <p>Your trusted local store for all your daily needs.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>&copy; 2024 VemgalMart. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample data
+        let categories = [
+            { 
+                id: 1, 
+                name: 'Groceries', 
+                description: 'Fresh vegetables, fruits, dairy products, and daily essentials',
+                icon: 'fas fa-shopping-basket',
+                productCount: 150
+            },
+            { 
+                id: 2, 
+                name: 'Stationery', 
+                description: 'School supplies, office materials, and writing instruments',
+                icon: 'fas fa-pen',
+                productCount: 75
+            },
+            { 
+                id: 3, 
+                name: 'Electronics', 
+                description: 'Mobile phones, accessories, gadgets, and electronic devices',
+                icon: 'fas fa-laptop',
+                productCount: 50
+            },
+            { 
+                id: 4, 
+                name: 'Clothing', 
+                description: 'Men, women, and children clothing and accessories',
+                icon: 'fas fa-tshirt',
+                productCount: 100
+            },
+            { 
+                id: 5, 
+                name: 'Home & Garden', 
+                description: 'Home improvement tools, gardening supplies, and decor',
+                icon: 'fas fa-home',
+                productCount: 60
+            },
+            { 
+                id: 6, 
+                name: 'Books & Media', 
+                description: 'Books, magazines, educational materials, and media',
+                icon: 'fas fa-book',
+                productCount: 40
+            }
+        ];
+
+        // Load data
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCategories();
+        });
+
+        // Display categories
+        function displayCategories() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = categories.map(category => `
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="${category.icon}"></i>
+                        </div>
+                        <h5 class="category-title">${category.name}</h5>
+                        <p class="category-description">${category.description}</p>
+                        <div class="mb-3">
+                            <small class="text-muted">${category.productCount} products available</small>
+                        </div>
+                        <button class="btn btn-browse" onclick="browseCategory(${category.id})">
+                            Browse ${category.name}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Browse category
+        function browseCategory(categoryId) {
+            window.location.href = `products.html?category=${categoryId}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - VemgalMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --amazon-orange: #ff9900;
+            --amazon-dark-orange: #e47911;
+            --amazon-blue: #232f3e;
+            --amazon-light-gray: #f3f3f3;
+            --amazon-gray: #eaeded;
+            --amazon-dark-gray: #131921;
+            --amazon-white: #ffffff;
+            --amazon-black: #0f1111;
+            --amazon-border: #ddd;
+            --amazon-green: #007600;
+            --amazon-red: #b12704;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: var(--amazon-light-gray);
+        }
+
+        .navbar {
+            background: var(--amazon-dark-gray) !important;
+        }
+
+        .navbar-brand {
+            color: var(--amazon-orange) !important;
+            font-weight: bold;
+        }
+
+        .product-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--amazon-orange);
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--amazon-black);
+            margin-bottom: 1rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #ffa500;
+            margin-right: 0.5rem;
+        }
+
+        .rating-text {
+            color: var(--amazon-dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--amazon-red);
+            margin-bottom: 1rem;
+        }
+
+        .original-price {
+            font-size: 1.2rem;
+            color: var(--amazon-dark-gray);
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+
+        .discount {
+            background: var(--amazon-red);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+
+        .product-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-icon {
+            color: var(--amazon-green);
+            margin-right: 0.5rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--amazon-border);
+            background: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--amazon-light-gray);
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 1px solid var(--amazon-border);
+            border-radius: 4px;
+            padding: 0.5rem;
+            margin: 0 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--amazon-orange);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-right: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--amazon-dark-orange);
+        }
+
+        .btn-outline-primary {
+            border-color: var(--amazon-orange);
+            color: var(--amazon-orange);
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--amazon-orange);
+            border-color: var(--amazon-orange);
+        }
+
+        .product-tabs {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tab-header {
+            border-bottom: 1px solid var(--amazon-border);
+        }
+
+        .tab-button {
+            padding: 1rem 2rem;
+            border: none;
+            background: none;
+            color: var(--amazon-dark-gray);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            color: var(--amazon-orange);
+            border-bottom: 2px solid var(--amazon-orange);
+        }
+
+        .tab-content {
+            padding: 2rem;
+        }
+
+        .related-products {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .related-product {
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid var(--amazon-border);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .related-product:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .related-product-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-cart me-2"></i>VemgalMart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="cart.html" class="btn btn-outline-light me-2">
+                        <i class="fas fa-shopping-cart me-1"></i>Cart
+                    </a>
+                    <a href="login.html" class="btn btn-warning">
+                        <i class="fas fa-user me-1"></i>Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+                <li class="breadcrumb-item"><a href="categories.html">Electronics</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Smartphone</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Product Details -->
+    <div class="container mb-5">
+        <div class="row">
+            <!-- Product Images -->
+            <div class="col-lg-6">
+                <div class="product-container">
+                    <div class="product-image">
+                        <i class="fas fa-mobile-alt" style="font-size: 6rem; color: var(--amazon-dark-gray);"></i>
+                    </div>
+                    <div class="d-flex">
+                        <div class="thumbnail active">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                        <div class="thumbnail">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                        <div class="thumbnail">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                        <div class="thumbnail">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-6">
+                <div class="product-container">
+                    <h1 class="product-title">Premium Smartphone</h1>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-text">4.5 (1,234 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹15,000
+                        <span class="original-price">₹18,000</span>
+                        <span class="discount">17% OFF</span>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check feature-icon"></i>
+                            <span>6.5" HD Display</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check feature-icon"></i>
+                            <span>64MP Triple Camera</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check feature-icon"></i>
+                            <span>5000mAh Battery</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check feature-icon"></i>
+                            <span>128GB Storage</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check feature-icon"></i>
+                            <span>1 Year Warranty</span>
+                        </div>
+                    </div>
+
+                    <div class="quantity-selector">
+                        <label class="me-3">Quantity:</label>
+                        <button class="quantity-btn" onclick="changeQuantity(-1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input type="number" class="quantity-input" value="1" min="1" max="10" id="quantity">
+                        <button class="quantity-btn" onclick="changeQuantity(1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <div class="d-flex flex-wrap">
+                        <button class="btn btn-primary" onclick="addToCart()">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="buyNow()">
+                            <i class="fas fa-bolt me-2"></i>Buy Now
+                        </button>
+                    </div>
+
+                    <div class="mt-3">
+                        <button class="btn btn-outline-primary btn-sm me-2" onclick="addToWishlist()">
+                            <i class="fas fa-heart me-1"></i>Add to Wishlist
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" onclick="shareProduct()">
+                            <i class="fas fa-share me-1"></i>Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="product-tabs">
+            <div class="tab-header">
+                <button class="tab-button active" onclick="showTab('description')">Description</button>
+                <button class="tab-button" onclick="showTab('specifications')">Specifications</button>
+                <button class="tab-button" onclick="showTab('reviews')">Reviews</button>
+                <button class="tab-button" onclick="showTab('shipping')">Shipping & Returns</button>
+            </div>
+            <div class="tab-content">
+                <div id="description" class="tab-pane active">
+                    <h5>Product Description</h5>
+                    <p>This premium smartphone offers cutting-edge technology with a stunning 6.5-inch HD display that brings your content to life. The 64MP triple camera system captures every moment in incredible detail, while the 5000mAh battery ensures all-day usage.</p>
+                    <p>With 128GB of storage and advanced processing power, this device handles everything from gaming to productivity with ease. The sleek design and premium build quality make it a perfect choice for modern users.</p>
+                </div>
+                <div id="specifications" class="tab-pane" style="display: none;">
+                    <h5>Technical Specifications</h5>
+                    <table class="table">
+                        <tr><td><strong>Display</strong></td><td>6.5" HD IPS LCD</td></tr>
+                        <tr><td><strong>Camera</strong></td><td>64MP + 8MP + 2MP Triple Camera</td></tr>
+                        <tr><td><strong>Battery</strong></td><td>5000mAh with Fast Charging</td></tr>
+                        <tr><td><strong>Storage</strong></td><td>128GB Internal Storage</td></tr>
+                        <tr><td><strong>RAM</strong></td><td>6GB RAM</td></tr>
+                        <tr><td><strong>Processor</strong></td><td>Octa-core Processor</td></tr>
+                        <tr><td><strong>Operating System</strong></td><td>Android 12</td></tr>
+                        <tr><td><strong>Warranty</strong></td><td>1 Year Manufacturer Warranty</td></tr>
+                    </table>
+                </div>
+                <div id="reviews" class="tab-pane" style="display: none;">
+                    <h5>Customer Reviews</h5>
+                    <div class="review">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="stars me-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <strong>John Doe</strong>
+                        </div>
+                        <p>Excellent phone with great camera quality and battery life. Highly recommended!</p>
+                    </div>
+                    <div class="review">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="stars me-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <strong>Jane Smith</strong>
+                        </div>
+                        <p>Good value for money. The display is crisp and the performance is smooth.</p>
+                    </div>
+                </div>
+                <div id="shipping" class="tab-pane" style="display: none;">
+                    <h5>Shipping & Returns</h5>
+                    <h6>Shipping Information:</h6>
+                    <ul>
+                        <li>Free delivery on orders above ₹500</li>
+                        <li>Standard delivery: 2-3 business days</li>
+                        <li>Express delivery: 1 business day (₹100 extra)</li>
+                        <li>Cash on Delivery available</li>
+                    </ul>
+                    <h6>Return Policy:</h6>
+                    <ul>
+                        <li>7-day return policy</li>
+                        <li>Product must be in original condition</li>
+                        <li>Free return pickup</li>
+                        <li>Full refund within 3-5 business days</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="related-products mt-4">
+            <h4 class="mb-4">Related Products</h4>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="related-product" onclick="viewProduct(2)">
+                        <div class="related-product-image">
+                            <i class="fas fa-headphones" style="font-size: 3rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                        <h6>Wireless Headphones</h6>
+                        <p class="text-muted">₹2,500</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="related-product" onclick="viewProduct(3)">
+                        <div class="related-product-image">
+                            <i class="fas fa-mobile-alt" style="font-size: 3rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                        <h6>Phone Case</h6>
+                        <p class="text-muted">₹500</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="related-product" onclick="viewProduct(4)">
+                        <div class="related-product-image">
+                            <i class="fas fa-bolt" style="font-size: 3rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                        <h6>Fast Charger</h6>
+                        <p class="text-muted">₹800</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="related-product" onclick="viewProduct(5)">
+                        <div class="related-product-image">
+                            <i class="fas fa-microchip" style="font-size: 3rem; color: var(--amazon-dark-gray);"></i>
+                        </div>
+                        <h6>Memory Card</h6>
+                        <p class="text-muted">₹1,200</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>VemgalMart</h5>
+                    <p>Your trusted local store for all your daily needs.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>&copy; 2024 VemgalMart. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Change quantity
+        function changeQuantity(change) {
+            const input = document.getElementById('quantity');
+            const currentValue = parseInt(input.value);
+            const newValue = Math.max(1, Math.min(10, currentValue + change));
+            input.value = newValue;
+        }
+
+        // Show tab content
+        function showTab(tabName) {
+            // Hide all tab panes
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.style.display = 'none';
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab pane
+            document.getElementById(tabName).style.display = 'block';
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Add to cart
+        function addToCart() {
+            const quantity = document.getElementById('quantity').value;
+            alert(`Added ${quantity} item(s) to cart!`);
+        }
+
+        // Buy now
+        function buyNow() {
+            const quantity = document.getElementById('quantity').value;
+            alert(`Proceeding to checkout with ${quantity} item(s)!`);
+            window.location.href = 'checkout.html';
+        }
+
+        // Add to wishlist
+        function addToWishlist() {
+            alert('Added to wishlist!');
+        }
+
+        // Share product
+        function shareProduct() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Premium Smartphone',
+                    text: 'Check out this amazing smartphone!',
+                    url: window.location.href
+                });
+            } else {
+                alert('Product link copied to clipboard!');
+            }
+        }
+
+        // View related product
+        function viewProduct(productId) {
+            alert(`Viewing product ${productId}`);
+            // In a real application, this would navigate to the product details page
+        }
+    </script>
+</body>
+</html>
